@@ -2,6 +2,7 @@ import { BLOB_READ_WRITE_TOKEN } from '$app/env/private';
 import { put } from '@vercel/blob';
 import { getVotingResults, getSonglist, RESULTS_FILENAME } from './blob';
 import type { VotingResults } from './blob';
+import { toVoterIds, voterId } from './voterId';
 
 /**
  * Get the list of available songs for voting
@@ -25,10 +26,12 @@ export const submitVote = async (
 		return { success: false, error: 'Name ist erforderlich' };
 	}
 
-	const results = await getVotingResults();
+	const stored = await getVotingResults();
+	const results = { ...stored, people: toVoterIds(stored.people, BLOB_READ_WRITE_TOKEN) };
+	const id = voterId(name, BLOB_READ_WRITE_TOKEN);
 
 	// Check for duplicate voter
-	if (results.people.includes(name)) {
+	if (results.people.includes(id)) {
 		return {
 			success: false,
 			error: 'Unter diesem Namen hat leider schon eine Person teilgenommen.'
@@ -37,7 +40,7 @@ export const submitVote = async (
 
 	// Tally the votes
 	const updatedResults = tallyVotes(results, votes);
-	updatedResults.people.push(name);
+	updatedResults.people.push(id);
 
 	// Save to blob storage
 	try {

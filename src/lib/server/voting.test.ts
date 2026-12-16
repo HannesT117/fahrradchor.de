@@ -18,6 +18,7 @@ vi.mock('$app/env/private', () => ({
 }));
 
 import { getAvailableSongs, submitVote, getResults } from './voting';
+import { voterId } from './voterId';
 import { getVotingResults, getSonglist } from './blob';
 import { put } from '@vercel/blob';
 
@@ -168,7 +169,7 @@ describe('submitVote', () => {
 		}
 	});
 
-	it('should add voter name to people list', async () => {
+	it('should store pseudonymous voter ids instead of names', async () => {
 		mockGetVotingResults.mockResolvedValue({
 			pieces: {},
 			people: ['Alice']
@@ -176,11 +177,20 @@ describe('submitVote', () => {
 
 		await submitVote('Bob', {});
 
-		expect(mockPut).toHaveBeenCalledWith(
-			'results.json',
-			expect.stringContaining('"people":["Alice","Bob"]'),
-			expect.any(Object)
-		);
+		const saved = JSON.parse(mockPut.mock.calls[0][1] as string);
+		expect(saved.people).toEqual([voterId('Alice', 'mock-token'), voterId('Bob', 'mock-token')]);
+		expect(mockPut.mock.calls[0][1]).not.toMatch(/Alice|Bob/);
+	});
+
+	it('should reject a voter already stored as voter id', async () => {
+		mockGetVotingResults.mockResolvedValue({
+			pieces: {},
+			people: [voterId('Alice', 'mock-token')]
+		});
+
+		const result = await submitVote('Alice', {});
+
+		expect(result.success).toBe(false);
 	});
 });
 
@@ -239,19 +249,15 @@ describe('duplicate voter edge cases', () => {
 		vi.clearAllMocks();
 	});
 
-	it('should allow different case names (case-sensitive check)', async () => {
-		// Note: This test documents current behavior - the check IS case-sensitive
-		// This may be a bug that should be fixed
+	it('should treat names differing only in case or whitespace as duplicates', async () => {
 		mockGetVotingResults.mockResolvedValue({
 			pieces: {},
 			people: ['alice']
 		});
-		mockPut.mockResolvedValue({} as ReturnType<typeof put> extends Promise<infer T> ? T : never);
 
-		const result = await submitVote('Alice', {});
+		const result = await submitVote(' Alice ', {});
 
-		// Current implementation allows this - documenting the behavior
-		expect(result.success).toBe(true);
+		expect(result.success).toBe(false);
 	});
 
 	it('should detect exact duplicate names', async () => {

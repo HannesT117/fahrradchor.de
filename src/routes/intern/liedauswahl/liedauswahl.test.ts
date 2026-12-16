@@ -20,6 +20,7 @@ vi.mock('$app/env/private', () => ({
 import { getAvailableSongs, submitVote, getResults } from '#lib/server/voting.ts';
 import { getVotingResults, getSonglist } from '#lib/server/blob.ts';
 import { put } from '@vercel/blob';
+import { voterId } from '#lib/server/voterId.ts';
 
 const mockGetVotingResults = vi.mocked(getVotingResults);
 const mockGetSonglist = vi.mocked(getSonglist);
@@ -63,7 +64,7 @@ describe('Liedauswahl voting flow integration', () => {
 		expect(savedData.pieces['Song A']).toBe(8); // 5 + 3
 		expect(savedData.pieces['Song B']).toBe(10); // 3 + 7
 		expect(savedData.pieces['Song C']).toBe(5); // 0 + 5
-		expect(savedData.people).toContain('Bob');
+		expect(savedData.people).toContain(voterId('Bob', 'mock-token'));
 
 		// Step 4: Get results (simulates navigating to results page)
 		// Update mock to return the new state (2 participants)
