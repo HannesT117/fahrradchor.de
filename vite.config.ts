@@ -32,7 +32,7 @@ export default defineConfig({
 				},
 				reportOnly: {
 					'script-src': ['self'],
-					'report-uri': ['/']
+					'report-uri': ['/csp-report']
 				},
 				mode: 'auto'
 			}
