@@ -4,7 +4,7 @@ start: 2027-01-09T18:00
 end: 2027-01-09T19:15
 venue: Kath. Kirche Osterburg
 street:
-plz: "39606"
+plz: '39606'
 place: Osterburg
 layout: konzert
 ---

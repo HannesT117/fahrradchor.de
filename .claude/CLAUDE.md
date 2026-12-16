@@ -65,6 +65,7 @@ Concert information is managed through Markdown files in `src/lib/konzerte/`:
 ### MDsveX Configuration
 
 MDsveX is configured in `svelte.config.js` with custom layouts:
+
 - `konzert` layout → `src/lib/KonzerteLayout.svelte`
 - Default layout → `src/lib/MarkdownLayout.svelte`
 - Supported extensions: `.md`, `.svx`
@@ -72,6 +73,7 @@ MDsveX is configured in `svelte.config.js` with custom layouts:
 ### Styling with Tailwind CSS 4
 
 Tailwind configuration is in `src/app.css` using the new `@theme` directive:
+
 - Custom color palette: `cpc-*` and `cpcAnalog-*` (100-900 shades)
 - Custom font: Mulish (self-hosted in `/static/fonts/`)
 - Typography and container-queries plugins enabled
@@ -80,6 +82,7 @@ Tailwind configuration is in `src/app.css` using the new `@theme` directive:
 ### Component Conventions
 
 All reusable components are prefixed with `Cpc` (Collegium Pedale Cantorum):
+
 - `CpcH2`, `CpcParagraph`, `CpcSection` - Layout components
 - `CpcInfoBox`, `CpcImageTextBlock`, `CpcGalleryGrid` - Content components
 - `CpcButtonLink`, `CpcAudio`, `CpcTimeRestricted` - Interactive components
@@ -89,6 +92,7 @@ Components use Svelte 5 runes syntax (`$props`, `$state`, `{@render children()}`
 ### Image Handling
 
 Images use `@sveltejs/enhanced-img`:
+
 - Import with `?enhanced` query parameter for optimization
 - Use `<enhanced:img>` component in templates
 - Gallery images loaded via `import.meta.glob()` with `eager: true` and `query: { enhanced: true }`
@@ -96,6 +100,7 @@ Images use `@sveltejs/enhanced-img`:
 ### Server Integration
 
 Vercel Blob storage integration in `src/lib/server/blob.ts`:
+
 - Uses `BLOB_READ_WRITE_TOKEN` environment variable
 - `download()` function fetches data from Vercel Blob storage
 
@@ -122,6 +127,7 @@ Vercel Blob storage integration in `src/lib/server/blob.ts`:
 ### ESLint Configuration
 
 Flat config format using:
+
 - TypeScript ESLint
 - Svelte plugin
 - Prettier integration

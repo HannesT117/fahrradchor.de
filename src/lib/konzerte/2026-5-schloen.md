@@ -4,7 +4,7 @@ start: 2026-08-07T19:30
 end: 2026-08-07T20:45
 venue: Ev. Dorfkirche Schloen
 street: Dorfstraße 19
-plz: "17192"
+plz: '17192'
 place: Schloen
 layout: konzert
 ---
