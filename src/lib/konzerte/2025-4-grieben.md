@@ -6,7 +6,7 @@ venue: Kirche
 street: Griebener Breite Straße 36
 plz: '39517'
 place: Grieben
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

@@ -6,7 +6,7 @@ venue: Nikolaikirche
 street: Schulhof 5
 plz: '39615'
 place: Seehausen-Beuster
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

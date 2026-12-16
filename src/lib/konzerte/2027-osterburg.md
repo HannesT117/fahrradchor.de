@@ -6,7 +6,7 @@ venue: Kath. Kirche Osterburg
 street:
 plz: '39606'
 place: Osterburg
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

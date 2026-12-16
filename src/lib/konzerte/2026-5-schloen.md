@@ -6,7 +6,7 @@ venue: Ev. Dorfkirche Schloen
 street: Dorfstraße 19
 plz: '17192'
 place: Schloen
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

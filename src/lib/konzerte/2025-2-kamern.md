@@ -6,7 +6,7 @@ venue: Dorfkirche
 street: Dorfstraße 25
 plz: '39524'
 place: Kamern
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

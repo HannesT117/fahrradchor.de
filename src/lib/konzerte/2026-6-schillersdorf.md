@@ -6,7 +6,7 @@ venue: Ev. Dorfkirche Schillersdorf
 street:
 plz: '17252'
 place: Schillersdorf
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

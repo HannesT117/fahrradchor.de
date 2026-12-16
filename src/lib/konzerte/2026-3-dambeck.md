@@ -6,7 +6,7 @@ venue: Kirchenruine Dambeck
 street:
 plz: '17209'
 place: Dambeck
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

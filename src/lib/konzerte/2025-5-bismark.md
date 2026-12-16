@@ -6,7 +6,7 @@ venue: Stadtkirche
 street: Breite Straße 11
 plz: '39629'
 place: Bismark (Altmark)
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

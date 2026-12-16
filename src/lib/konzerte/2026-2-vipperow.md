@@ -6,7 +6,7 @@ venue: Ev. Dorfkirche Vipperow
 street: Dorfstraße 26-28
 plz: '17209'
 place: Vipperow
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

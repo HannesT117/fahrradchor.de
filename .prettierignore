@@ -7,3 +7,7 @@ yarn.lock
 skills-lock.json
 plans
 .agents
+
+# mdsvex 1 markdown is not CommonMark
+src/**/*.md
+src/**/*.svx

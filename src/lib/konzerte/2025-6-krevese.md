@@ -6,7 +6,7 @@ venue: Klosterkirche
 street: Gutshof 12
 plz: '39606'
 place: Osterburg-Krevese
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

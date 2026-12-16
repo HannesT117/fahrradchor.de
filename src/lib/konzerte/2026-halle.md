@@ -7,7 +7,7 @@ street: An der Petruskirche 3
 plz: '06120'
 place: Kröllwitz-Halle
 link: https://www.petruskirche-halle.de/lilac_cms/de/122067,,kkal,termin_details,,37285,,0/index.html
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

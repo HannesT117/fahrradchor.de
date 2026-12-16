@@ -4,25 +4,22 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
-import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		enhancedImages(),
+		mdsvex({
+			extensions: ['.md', '.svx'],
+			templates: {
+				default: new URL('./src/lib/MarkdownLayout.svelte', import.meta.url),
+				konzert: new URL('./src/lib/KonzerteLayout.svelte', import.meta.url)
+			}
+		}),
 		sveltekit({
 			extensions: ['.svelte', '.svx', '.md'],
-			preprocess: [
-				mdsvex({
-					extensions: ['.md', '.svx'],
-					layout: {
-						konzert: join(import.meta.dirname, 'src/lib/KonzerteLayout.svelte'),
-						_: join(import.meta.dirname, 'src/lib/MarkdownLayout.svelte')
-					}
-				}),
-				vitePreprocess()
-			],
+			preprocess: [vitePreprocess()],
 			adapter: adapter({
 				regions: ['fra1']
 			}),

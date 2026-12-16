@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the website for Collegium Pedale Cantorum (fahrradchor.de), a German cycling choir that tours with bicycles each summer. The site is built with SvelteKit 5, uses Tailwind CSS 4 for styling, and is deployed on Vercel.
+This is the website for Collegium Pedale Cantorum (fahrradchor.de), a German cycling choir that tours with bicycles each summer. The site is built with SvelteKit 3 (Svelte 5), uses Tailwind CSS 4 for styling, and is deployed on Vercel.
 
 ## Tech Stack
 
-- **Framework**: SvelteKit 2 with Svelte 5 (modern runes syntax)
+- **Framework**: SvelteKit 3 with Svelte 5 (modern runes syntax)
 - **Styling**: Tailwind CSS 4 (using `@theme` directive, not traditional config file)
-- **Content**: MDsveX for Markdown content with custom layouts
+- **Content**: MDsveX 1 for Markdown content with templates
 - **Images**: `@sveltejs/enhanced-img` for optimized image handling
 - **Deployment**: Vercel with `@sveltejs/adapter-vercel`
 - **Package Manager**: pnpm
@@ -57,18 +57,19 @@ pnpm preview            # Preview production build
 Concert information is managed through Markdown files in `src/lib/konzerte/`:
 
 - Each concert is a `.md` file with frontmatter metadata
-- Layout is defined as `konzert` in frontmatter, which maps to `KonzerteLayout.svelte`
+- Template is picked with `template: konzert` in frontmatter, which maps to `KonzerteLayout.svelte`
 - Frontmatter fields: `title`, `start`, `end`, `venue`, `street`, `plz`, `place`, `link`
 - Files are loaded via `import.meta.glob()` in `konzerte/+page.server.ts`
 - Concerts are automatically sorted and split into past/future events
 
 ### MDsveX Configuration
 
-MDsveX is configured in `svelte.config.js` with custom layouts:
+MDsveX 1 runs as a Vite plugin in `vite.config.ts` with templates:
 
-- `konzert` layout → `src/lib/KonzerteLayout.svelte`
-- Default layout → `src/lib/MarkdownLayout.svelte`
+- `konzert` template → `src/lib/KonzerteLayout.svelte`
+- Default template → `src/lib/MarkdownLayout.svelte`
 - Supported extensions: `.md`, `.svx`
+- MDsveX 1 syntax is not CommonMark: `*bold*`, `_italic_` (`**x**` renders as nested bold). Bare URLs/emails are not auto-linked; write `[text](url)`. Prettier is disabled for `src/**/*.{md,svx}` because it would rewrite this syntax.
 
 ### Styling with Tailwind CSS 4
 
@@ -102,27 +103,31 @@ Images use `@sveltejs/enhanced-img`:
 Vercel Blob storage integration in `src/lib/server/blob.ts`:
 
 - Uses `BLOB_READ_WRITE_TOKEN` environment variable
+- Voters are stored as HMAC ids (`src/lib/server/voterId.ts`), never as names
 - `download()` function fetches data from Vercel Blob storage
 
 ## Key Technical Details
 
 ### SvelteKit Configuration
 
+- Configured via the `sveltekit({...})` plugin in `vite.config.ts` (there is no `svelte.config.js`)
 - Adapter: Vercel (`@sveltejs/adapter-vercel`)
-- CSP enabled with `script-src: ['self']`
-- Prerendering enabled for concert pages
+- CSP enabled with `script-src: ['self']`; reports go to `/csp-report`
+- Environment variables are declared in `src/env.ts` and imported from `$app/env/private` / `$app/env/public`
+- `/intern` is guarded by the token check in `src/hooks.server.ts` (covers form actions too)
 
 ### TypeScript
 
 - Strict mode enabled
-- Extended from `.svelte-kit/tsconfig.json`
-- Path aliases handled by SvelteKit (e.g., `$lib`)
+- Extends `$app/tsconfig`; TypeScript 6 (Kit 3 supports ^6 or >=7.1)
+- `$lib` is gone: import via `#lib/...` (package.json `imports`), `.ts` files with extension
 
 ### Vite Plugins
 
 1. `@tailwindcss/vite` - Tailwind CSS 4 integration
 2. `enhancedImages()` - Image optimization
-3. `sveltekit()` - SvelteKit integration
+3. `mdsvex()` - Markdown documents
+4. `sveltekit()` - SvelteKit integration (also holds the Vitest `test` config)
 
 ### ESLint Configuration
 

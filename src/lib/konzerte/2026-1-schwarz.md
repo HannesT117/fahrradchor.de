@@ -6,7 +6,7 @@ venue: Ev. Dorfkirche Schwarz
 street: Dorfstraße 5
 plz: '17252'
 place: Schwarz
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun

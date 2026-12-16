@@ -6,7 +6,7 @@ venue: Stadtkirche St. Georg
 street: Kirchplatz 2
 plz: '39596'
 place: Arneburg
-layout: konzert
+template: konzert
 ---
 
 ## Musik machen, Radfahren und Gutes tun
