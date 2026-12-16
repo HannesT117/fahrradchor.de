@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock the blob module
-vi.mock('$lib/server/blob', () => ({
+vi.mock('#lib/server/blob.ts', () => ({
 	getVotingResults: vi.fn(),
 	getSonglist: vi.fn(),
 	RESULTS_FILENAME: 'results.json'
@@ -13,12 +13,12 @@ vi.mock('@vercel/blob', () => ({
 }));
 
 // Mock environment variables
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
 	BLOB_READ_WRITE_TOKEN: 'mock-token'
 }));
 
-import { getAvailableSongs, submitVote, getResults } from '$lib/server/voting';
-import { getVotingResults, getSonglist } from '$lib/server/blob';
+import { getAvailableSongs, submitVote, getResults } from '#lib/server/voting.ts';
+import { getVotingResults, getSonglist } from '#lib/server/blob.ts';
 import { put } from '@vercel/blob';
 
 const mockGetVotingResults = vi.mocked(getVotingResults);

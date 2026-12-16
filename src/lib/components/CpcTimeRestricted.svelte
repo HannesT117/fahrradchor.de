@@ -9,9 +9,7 @@
 
 	const { children, before, after }: Props = $props();
 	const now = new Date();
-	const showBefore = !before || now < before;
-	const showAfter = !after || now > after;
-	const show = showBefore && showAfter;
+	const show = $derived((!before || now < before) && (!after || now > after));
 </script>
 
 {#if show}

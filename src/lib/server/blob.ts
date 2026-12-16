@@ -1,4 +1,4 @@
-import { BLOB_READ_WRITE_TOKEN } from '$env/static/private';
+import { BLOB_READ_WRITE_TOKEN } from '$app/env/private';
 import { list } from '@vercel/blob';
 
 export const SONGLIST_FILENAME = 'songlist.json';

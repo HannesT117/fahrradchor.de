@@ -1,4 +1,4 @@
-import { getResults } from '$lib/server/voting';
+import { getResults } from '#lib/server/voting.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

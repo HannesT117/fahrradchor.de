@@ -1,4 +1,4 @@
-import { BLOB_READ_WRITE_TOKEN } from '$env/static/private';
+import { BLOB_READ_WRITE_TOKEN } from '$app/env/private';
 import { put } from '@vercel/blob';
 import { getVotingResults, getSonglist, RESULTS_FILENAME } from './blob';
 import type { VotingResults } from './blob';

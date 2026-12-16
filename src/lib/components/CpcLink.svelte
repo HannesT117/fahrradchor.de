@@ -7,11 +7,11 @@
 		children?: Snippet;
 	};
 
-	const { href, target = "_blank", children }: Props = $props();
+	const { href, target = '_blank', children }: Props = $props();
 </script>
 
-<a href={href} target={target} class="text-cpc-900 hover:text-cpcAnalog-500 hover:underline">
-    {#if children}
+<a {href} {target} class="text-cpc-900 hover:text-cpc-analog-500 hover:underline">
+	{#if children}
 		{@render children()}
 	{/if}
 </a>

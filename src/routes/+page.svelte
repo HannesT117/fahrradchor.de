@@ -1,24 +1,27 @@
 <script lang="ts">
-	import CpcH2 from '$lib/components/CpcH2.svelte';
-	import CpcParagraph from '$lib/components/CpcParagraph.svelte';
-	import CpcAudio from '$lib/components/CpcAudio.svelte';
-	import CpcSection from '$lib/components/CpcSection.svelte';
-	import CpcInfoBox from '$lib/components/CpcInfoBox.svelte';
-	import CpcGalleryGrid from '$lib/components/CpcGalleryGrid.svelte';
-	import BgImage from '$lib/img/cpc_konzert_small.webp';
-	import FriedemannImage from '$lib/img/friedemann.webp?enhanced';
-	import SebImage from '$lib/img/seb.webp?enhanced';
-	import TentsImage from '$lib/img/tents.webp?enhanced';
-	import CpcLink from '$lib/components/CpcLink.svelte';
-	import CpcButtonLink from '$lib/components/CpcButtonLink.svelte';
+	import type { Picture } from '@sveltejs/enhanced-img';
+	import CpcH2 from '#lib/components/CpcH2.svelte';
+	import CpcParagraph from '#lib/components/CpcParagraph.svelte';
+	import CpcSection from '#lib/components/CpcSection.svelte';
+	import CpcInfoBox from '#lib/components/CpcInfoBox.svelte';
+	import CpcGalleryGrid from '#lib/components/CpcGalleryGrid.svelte';
+	import BgImage from '#lib/img/cpc_konzert_small.webp';
+	import FriedemannImage from '#lib/img/friedemann.webp?enhanced';
+	import SebImage from '#lib/img/seb.webp?enhanced';
+	import TentsImage from '#lib/img/tents.webp?enhanced';
+	import CpcLink from '#lib/components/CpcLink.svelte';
+	import CpcButtonLink from '#lib/components/CpcButtonLink.svelte';
 
-	const imageFiles = import.meta.glob('$lib/img/gallery/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}', {
-		eager: true,
-		query: {
-			enhanced: true
-		},
-		import: 'default'
-	});
+	const imageFiles = import.meta.glob<Picture>(
+		'#lib/img/gallery/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}',
+		{
+			eager: true,
+			query: {
+				enhanced: true
+			},
+			import: 'default'
+		}
+	);
 	const imageModules = Object.values(imageFiles);
 </script>
 
@@ -116,7 +119,8 @@
 						Urlaub von ihrer Arbeit und finanzieren die Reise selbst. Für einen guten Zweck bitten
 						wir am Ende des Konzerts um eine Spende für <CpcLink
 							href="https://www.german-doctors.de/"
-							>German Doctors
+						>
+							German Doctors
 						</CpcLink>.
 					</CpcParagraph>
 				</CpcInfoBox>

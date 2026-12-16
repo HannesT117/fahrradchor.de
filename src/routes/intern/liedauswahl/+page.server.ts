@@ -1,4 +1,4 @@
-import { getAvailableSongs, submitVote } from '$lib/server/voting';
+import { getAvailableSongs, submitVote } from '#lib/server/voting.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

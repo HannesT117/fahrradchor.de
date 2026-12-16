@@ -1,5 +1,5 @@
 import type { Config } from '@sveltejs/adapter-vercel';
-import { createDateTimeStrings } from '$lib/time';
+import { createDateTimeStrings } from '#lib/time.ts';
 import type { PageServerLoad } from './$types';
 
 interface KonzertMetadata {
@@ -13,7 +13,7 @@ interface KonzertMetadata {
 	link?: string;
 }
 
-const files = import.meta.glob<{ metadata: KonzertMetadata }>('$lib/konzerte/*.{md,svx,svelte.md}');
+const files = import.meta.glob<{ metadata: KonzertMetadata }>('#lib/konzerte/*.{md,svx,svelte.md}');
 
 // Keep the past/future split current without redeploying: ISR refreshes daily.
 // Mutually exclusive with the root layout's prerender=true for this route.

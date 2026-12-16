@@ -13,7 +13,7 @@ vi.mock('@vercel/blob', () => ({
 }));
 
 // Mock environment variables
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
 	BLOB_READ_WRITE_TOKEN: 'mock-token'
 }));
 

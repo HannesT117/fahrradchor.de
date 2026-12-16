@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
-	import CpcH2 from '$lib/components/CpcH2.svelte';
+	import { resolve } from '$app/paths';
+	import CpcH2 from '#lib/components/CpcH2.svelte';
 	import type { ActionData, PageData } from './$types';
 
 	interface Props {
@@ -39,7 +40,7 @@
 				isSubmitting = false;
 				if (result.type === 'success') {
 					// Use replaceState to prevent back navigation to form
-					goto('/intern/liedauswahl/ergebnis', { replaceState: true });
+					goto(resolve('/intern/liedauswahl/ergebnis'), { replaceState: true });
 				} else {
 					// Update form state (preserves error + form values) and scroll to top
 					await update({ reset: false });
@@ -69,12 +70,12 @@
 
 		<!-- Song Voting Items -->
 		<div class="space-y-6">
-			{#each data.pieces as piece}
+			{#each data.pieces as piece (piece)}
 				{@const savedVote = getSavedVote(piece)}
 				<fieldset>
 					<legend class="mb-2 font-medium">{piece}</legend>
 					<div class="flex">
-						{#each RESISTANCE_LEVELS as n}
+						{#each RESISTANCE_LEVELS as n (n)}
 							<label
 								class="
 									flex-1 cursor-pointer border border-gray-300 py-2.5 text-center text-sm transition-colors has-[:focus]:z-10

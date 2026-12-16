@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
 @plugin '@tailwindcss/typography';
-@plugin '@tailwindcss/container-queries';
 
 body {
 	scroll-behavior: smooth;
@@ -22,7 +21,7 @@ body {
 
 	--font-sans: Mulish, ui-sans-serif, system-ui;
 
-	--background-image-choir: url('$lib/img/cpc_konzert_small.webp');
+	--background-image-choir: url('./lib/img/cpc_konzert_small.webp');
 
 	--grid-template-columns-konzerte: repeat(1, minmax(0, 1fr)) 50px;
 
